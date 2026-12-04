@@ -469,24 +469,24 @@ html[lang="ar"] .couple-subtitle {
   height: 100%;
 }
 
-/* Generous top clearance (-175%) so rising letter never clips at top, while bottom: 5% clips cleanly inside pocket when closed */
+/* Extends -200% above envelope so rising card never clips at top, and ends at +96% (4% above bottom) so closed card never pokes out bottom */
 .envelope-card-slot {
   position: absolute;
-  top: -175%;
+  top: -200%;
   left: 0;
   right: 0;
-  bottom: 5%;
+  height: 296%;
   z-index: 2;
   overflow: hidden;
   pointer-events: none;
 }
 
-/* Anchors the bottom edge of the fully-risen card at 8% from the top of the envelope (40% above the pocket V-notch!) */
+/* 71% down a 296%-tall box starting at -200% lands at EXACTLY +10.16% below the top edge of .envelope-rig! */
 .envelope-card-pivot {
   position: absolute;
-  top: 8%;
-  left: 8%;
-  right: 8%;
+  top: 71%;
+  left: 8.5%;
+  right: 8.5%;
   height: 0;
 }
 

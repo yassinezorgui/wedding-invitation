@@ -553,11 +553,11 @@
       openEnvelopeBtn.style.pointerEvents = p > 0.22 ? "none" : "auto";
     }
 
-    // Hero heading floats gently upward so rising letter never crowds small mobile screens
+    // Hero heading floats upward and fades out cleanly as the letter rises into that space
     if (heroHeading) {
-      const headY = mapRange(p, 0.25, 0.88, 0, isCompact ? -30 : -24, easeOutCubic);
-      const headScale = mapRange(p, 0.25, 0.88, 1, 0.92, easeOutCubic);
-      const headOp = mapRange(p, 0.32, 0.88, 1, isCompact ? 0.12 : 0.25);
+      const headY = mapRange(p, 0.18, 0.65, 0, -34, easeOutCubic);
+      const headScale = mapRange(p, 0.18, 0.65, 1, 0.92, easeOutCubic);
+      const headOp = mapRange(p, 0.18, 0.58, 1, 0);
       heroHeading.style.setProperty("--heading-y", `${headY.toFixed(1)}px`);
       heroHeading.style.setProperty("--heading-scale", headScale.toFixed(3));
       heroHeading.style.setProperty("--heading-opacity", headOp.toFixed(3));
@@ -616,8 +616,8 @@
     closingRig.style.setProperty("--seal-rot", `${sealRot.toFixed(1)}deg`);
 
     if (closingHeading) {
-      const headY = mapRange(p, 0.05, 0.58, isCompact ? -22 : -14, 0, easeOutCubic);
-      const headOp = mapRange(p, 0.05, 0.52, isCompact ? 0.18 : 0.45, 1);
+      const headY = mapRange(p, 0.38, 0.82, -28, 0, easeOutCubic);
+      const headOp = mapRange(p, 0.38, 0.78, 0, 1);
       closingHeading.style.setProperty("--heading-y", `${headY.toFixed(1)}px`);
       closingHeading.style.setProperty("--heading-opacity", headOp.toFixed(3));
     }
