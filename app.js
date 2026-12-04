@@ -1,15 +1,14 @@
 /* ==========================================================================
-   Youssef & Rania — Interactive Wedding Invitation Logic
+   Youssef & Rania — Dynamic Wedding Invitation Engine
+   - Responsive 60/120fps Damped Scroll Choreography (Mobile Touch & Desktop)
    - Trilingual Switcher: English (EN) · Français (FR) · العربية (AR + RTL)
-   - Continuous Background Marriage Song with Autoplay + Gesture Unlock + Mute
-   - Live Countdown Timer
-   - Scroll-Driven Opening & Closing Envelope Fallback + Smooth Reveals
+   - Continuous Wedding Song with Immediate Shutdown on Page Quit / Hide / Blur
+   - Scroll-Drawn Golden Timeline Thread, Photo Parallax & Live Countdown
    ========================================================================== */
 
 (() => {
   "use strict";
 
-  // Target wedding date (derived from Canva countdown: Sunday, Dec 20, 2026 at 7:00 PM UTC+1)
   const WEDDING_DATE_ISO = "2026-12-20T19:00:00+01:00";
   const LANG_ORDER = ["en", "fr", "ar"];
 
@@ -23,45 +22,55 @@
       langBtnLabel: "EN — Switch language to Français",
       muteMusic: "Mute wedding music",
       unmuteMusic: "Play wedding music",
+      heroEyebrow: "Together with their families",
       coupleNames: "Youssef & Rania",
       areGettingMarried: "Are getting married",
       openEnvelopeAria: "Open invitation envelope",
-      scrollToOpen: "Scroll or tap envelope to open",
-      cardLine1: "You are invited",
-      cardLine2: "to the wedding",
-      cardLine3: "of",
-      clickToPlay: "click to play",
-      nowPlaying: "playing · tap to mute",
-      vinylAria: "Toggle wedding song playback",
-      theDetails: "The details",
-      clickHereDetails: "click here!",
-      polaroidAlt: "Sunset floral wedding arch overlooking misty green hills",
-      loveWord: "love",
+      scrollToOpen: "Scroll or tap the wax seal to open",
+      cardLine1: "You are warmly invited",
+      cardLine2: "to celebrate the wedding of",
+      shortDateChip: "20 · 12 · 2026",
+      blessingVerse: "“Two souls with but a single thought, two hearts that beat as one.”",
+      formalInviteBody: "Joyfully request the honor of your presence to celebrate their marriage and share an evening of love, family, and timeless memories.",
       weddingDateLabel: "Sunday · December 20, 2026",
+      polaroidAlt: "Golden-hour floral wedding arch overlooking misty green hills",
+      timelessQuote: "Where special moments become timeless memories…",
+      twoSoulsCaption: "Two hearts, one promise, forever intertwined.",
+      soundtrackLabel: "Wedding Prelude in D Major",
+      clickToPlay: "Tap to play music",
+      nowPlaying: "Playing · Tap to mute",
+      vinylAria: "Toggle wedding song playback",
+      countingDownLabel: "Counting down to our celebration",
       countdownAria: "Countdown to the wedding",
       days: "DAYS",
       hours: "HOURS",
       minutes: "MINUTES",
       seconds: "SECONDS",
-      timelessQuote: "Where special moments become timeless memories....",
-      detailsHeading: "The Wedding Celebration",
-      detailsSubheading: "Join us for an unforgettable evening",
-      dinnerTitle: "Dinner – 7:00 PM",
-      dinnerDesc: "Warm welcome & festive wedding dinner",
-      contractTitle: "Marriage Contract – 9:00 PM",
-      contractDesc: "Sacred vows & official signing ceremony",
-      receptionTitle: "Wedding Reception",
-      receptionDesc: "Music, joy & celebration into the night",
+      programmeEyebrow: "Order of Events",
+      detailsHeading: "The Wedding Evening",
+      detailsSubheading: "Join us for an unforgettable celebration",
+      dinnerTime: "7:00 PM",
+      dinnerTitle: "Festive Wedding Dinner",
+      dinnerDesc: "Warm welcome and gourmet celebratory dinner shared with family and dear friends.",
+      contractTime: "9:00 PM",
+      contractTitle: "Marriage Contract",
+      contractDesc: "Sacred vows, blessings, and the official signing of our marriage covenant.",
+      receptionTime: "Following",
+      receptionTitle: "Wedding Reception & Soirée",
+      receptionDesc: "Music, dancing, cake cutting, and joyful celebration late into the evening.",
       venueTitle: "Wedding Venue",
       venueName: "Salle des Fêtes Militaire, Denden",
-      venueHint: "Tap the minimap to open directions in Google Maps",
+      venueRegion: "Denden · Manouba, Greater Tunis",
+      venueHint: "Tap the interactive minimap to launch turn-by-turn directions in Google Maps.",
       openGoogleMaps: "Open in Google Maps",
       minimapAlt: "Minimap of Salle des Fêtes Militaire in Denden — open in Google Maps",
-      sealEnvelopeCue: "Scroll down to seal your invitation ↓",
+      tapMapShort: "Directions ↗",
+      sealEnvelopeCue: "Keep scrolling to seal your invitation ↓",
+      closingEyebrow: "With all our love",
       closingSubtitle: "We can’t wait to celebrate with you",
       closingCardLine1: "Save the Date",
-      closingCardLine2: "December 20 · 7:00 PM",
-      sealedWithLove: "Sealed with love · Back to top",
+      closingCardLine2: "December 20, 2026 · 7:00 PM",
+      sealedWithLove: "Sealed with love · Replay from top",
       announcedLang: "Language switched to English"
     },
 
@@ -74,101 +83,121 @@
       langBtnLabel: "FR — Changer la langue en العربية",
       muteMusic: "Couper la musique de mariage",
       unmuteMusic: "Activer la musique de mariage",
+      heroEyebrow: "Accompagnés de leurs familles",
       coupleNames: "Youssef & Rania",
       areGettingMarried: "Vont se marier",
       openEnvelopeAria: "Ouvrir l’enveloppe d’invitation",
-      scrollToOpen: "Faites défiler ou appuyez pour ouvrir",
-      cardLine1: "Vous êtes invités",
-      cardLine2: "au mariage",
-      cardLine3: "de",
-      clickToPlay: "cliquer pour écouter",
-      nowPlaying: "en lecture · couper",
-      vinylAria: "Activer ou couper la chanson de mariage",
-      theDetails: "Les détails",
-      clickHereDetails: "cliquez ici !",
-      polaroidAlt: "Arche florale de mariage au coucher du soleil",
-      loveWord: "amour",
+      scrollToOpen: "Faites défiler ou touchez le sceau pour ouvrir",
+      cardLine1: "Vous êtes cordialement invités",
+      cardLine2: "à célébrer le mariage de",
+      shortDateChip: "20 · 12 · 2026",
+      blessingVerse: "« Deux âmes unies par une même promesse, deux cœurs qui battent à l’unisson. »",
+      formalInviteBody: "Ont l’immense joie de vous convier à leur soirée de mariage afin de partager ensemble des instants précieux d’amour et de bonheur.",
       weddingDateLabel: "Dimanche · 20 Décembre 2026",
+      polaroidAlt: "Arche florale de mariage au coucher du soleil",
+      timelessQuote: "Là où les instants précieux deviennent des souvenirs éternels…",
+      twoSoulsCaption: "Deux cœurs, une promesse, unis pour toujours.",
+      soundtrackLabel: "Prélude de Mariage en Ré Majeur",
+      clickToPlay: "Appuyer pour écouter",
+      nowPlaying: "En lecture · Couper le son",
+      vinylAria: "Activer ou couper la musique de mariage",
+      countingDownLabel: "Compte à rebours avant le grand jour",
       countdownAria: "Compte à rebours avant le mariage",
       days: "JOURS",
       hours: "HEURES",
       minutes: "MINUTES",
       seconds: "SECONDES",
-      timelessQuote: "Là où les instants précieux deviennent des souvenirs éternels…",
-      detailsHeading: "Programme de la Soirée",
+      programmeEyebrow: "Déroulement de la Soirée",
+      detailsHeading: "Programme du Mariage",
       detailsSubheading: "Partagez avec nous une soirée inoubliable",
-      dinnerTitle: "Dîner – 19h00",
-      dinnerDesc: "Accueil chaleureux & dîner de mariage",
-      contractTitle: "Contrat de Mariage – 21h00",
-      contractDesc: "Échange des vœux & cérémonie officielle",
-      receptionTitle: "Réception de Mariage",
-      receptionDesc: "Musique, joie & célébration toute la soirée",
+      dinnerTime: "19h00",
+      dinnerTitle: "Dîner de Mariage",
+      dinnerDesc: "Accueil chaleureux des invités suivi d’un dîner raffiné en famille et entre amis.",
+      contractTime: "21h00",
+      contractTitle: "Contrat de Mariage",
+      contractDesc: "Échange des vœux, bénédictions et signature officielle de l’acte de mariage.",
+      receptionTime: "Soirée",
+      receptionTitle: "Réception & Soirée Festive",
+      receptionDesc: "Musique, pièce montée et célébration joyeuse tout au long de la soirée.",
       venueTitle: "Lieu de Réception",
       venueName: "Salle des Fêtes Militaire, Denden",
-      venueHint: "Appuyez sur la mini-carte pour ouvrir l’itinéraire Google Maps",
+      venueRegion: "Denden · La Manouba, Grand Tunis",
+      venueHint: "Appuyez sur la mini-carte interactive pour ouvrir l’itinéraire dans Google Maps.",
       openGoogleMaps: "Ouvrir dans Google Maps",
       minimapAlt: "Mini-carte de la Salle des Fêtes Militaire à Denden — ouvrir Google Maps",
-      sealEnvelopeCue: "Faites défiler pour refermer l’enveloppe ↓",
+      tapMapShort: "Itinéraire ↗",
+      sealEnvelopeCue: "Continuez à défiler pour sceller l’invitation ↓",
+      closingEyebrow: "Avec toute notre affection",
       closingSubtitle: "Nous avons hâte de célébrer ce jour avec vous",
       closingCardLine1: "Retenez la Date",
-      closingCardLine2: "20 Décembre · 19h00",
-      sealedWithLove: "Scellé avec amour · Retour en haut",
+      closingCardLine2: "20 Décembre 2026 · 19h00",
+      sealedWithLove: "Scellé avec amour · Revoir depuis le début",
       announcedLang: "Langue changée en Français"
     },
 
     ar: {
       code: "ع",
       dir: "rtl",
-      pageTitle: "يوسف و رانيا — دعوة زفاف",
+      pageTitle: "يوسف و رانية — دعوة زفاف",
       skipToContent: "الانتقال إلى الدعوة",
       controlsRegion: "أدوات اللغة والموسيقى",
       langBtnLabel: "ع — تغيير اللغة إلى English",
       muteMusic: "كتم موسيقى الزفاف",
       unmuteMusic: "تشغيل موسيقى الزفاف",
-      coupleNames: "يوسف و رانيا",
+      heroEyebrow: "بكل الفرح والسرور وبمباركة العائلتين",
+      coupleNames: "يوسف و رانية",
       areGettingMarried: "يحتفلان بزفافهما",
       openEnvelopeAria: "فتح ظرف الدعوة",
-      scrollToOpen: "مرّر للأسفل أو اضغط لفتح الدعوة",
+      scrollToOpen: "مرّر للأسفل أو اضغط على الختم لفتح الدعوة",
       cardLine1: "يسرّنا دعوتكم",
       cardLine2: "لحضور حفل زفاف",
-      cardLine3: "العروسين",
-      clickToPlay: "اضغط للتشغيل",
-      nowPlaying: "قيد التشغيل · كتم",
-      vinylAria: "تشغيل أو كتم أغنية الزفاف",
-      theDetails: "التفاصيل",
-      clickHereDetails: "اضغط هنا!",
+      shortDateChip: "20 · 12 · 2026",
+      blessingVerse: "﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾",
+      formalInviteBody: "نتشرّف بدعوتكم لمشاركتنا فرحة العمر وحضور حفل زفافنا في أمسية تجمعنا على المحبّة والمودّة وأجمل الذكريات.",
+      weddingDateLabel: "الأحد · 20 ديسمبر 2026",
       polaroidAlt: "قوس زهور الزفاف عند الغروب فوق التلال الخضراء",
-      loveWord: "محبّة",
-      weddingDateLabel: "الأحد · ٢٠ ديسمبر ٢٠٢٦",
+      timelessQuote: "حيث تتحوّل اللحظات الجميلة إلى ذكريات خالدة...",
+      twoSoulsCaption: "قلبان يجمعهما عهد واحد ومودّة دائمة.",
+      soundtrackLabel: "معزوفة الزفاف الهادئة",
+      clickToPlay: "اضغط لتشغيل الموسيقى",
+      nowPlaying: "قيد التشغيل · اضغط للكتم",
+      vinylAria: "تشغيل أو كتم موسيقى الزفاف",
+      countingDownLabel: "العدّ التنازلي لليلة العمر",
       countdownAria: "العد التنازلي لموعد الزفاف",
       days: "أيام",
       hours: "ساعات",
       minutes: "دقائق",
-      seconds: "ثواني",
-      timelessQuote: "حيث تتحوّل اللحظات الجميلة إلى ذكريات خالدة...",
-      detailsHeading: "برنامج وتفاصيل الحفل",
+      seconds: "ثوانٍ",
+      programmeEyebrow: "فقرات السهرة",
+      detailsHeading: "برنامج حفل الزفاف",
       detailsSubheading: "تكتمل فرحتنا بحضوركم وتشريفكم",
-      dinnerTitle: "وجبة العشاء – 7:00 مساءً",
-      dinnerDesc: "استقبال الضيوف ومأدبة العشاء الفاخرة",
-      contractTitle: "عقد القران – 9:00 مساءً",
-      contractDesc: "مراسم عقد القران المبارك",
+      dinnerTime: "7:00 مساءً",
+      dinnerTitle: "مأدبة العشاء",
+      dinnerDesc: "استقبال الضيوف الكرام وتناول وجبة العشاء في أجواء عائلية دافئة.",
+      contractTime: "9:00 مساءً",
+      contractTitle: "مراسم عقد القران",
+      contractDesc: "عقد القران المبارك وتبادل التهاني والتبريكات.",
+      receptionTime: "السهرة",
       receptionTitle: "حفل الزفاف والسهرة",
-      receptionDesc: "أجواء الفرح والموسيقى والاحتفال",
+      receptionDesc: "أجواء الموسيقى والفرح والاحتفال برفقة الأحبّة طوال السهرة.",
       venueTitle: "مكان الحفل",
       venueName: "قاعة الأفراح العسكرية، الدندان",
-      venueHint: "اضغط على الخريطة المصغّرة لفتح الموقع في خرائط Google",
+      venueRegion: "الدندان · منوبة، تونس الكبرى",
+      venueHint: "اضغط على الخريطة المصغّرة لفتح الاتجاهات مباشرة في خرائط Google.",
       openGoogleMaps: "فتح في خرائط Google",
       minimapAlt: "خريطة قاعة الأفراح العسكرية بالدندان — اضغط لفتح خرائط Google",
-      sealEnvelopeCue: "مرّر للأسفل لإغلاق ظرف الدعوة ↓",
-      closingSubtitle: "بانتظار تشريفكم ومشاركتنا فرحة العمر",
+      tapMapShort: "الموقع ↗",
+      sealEnvelopeCue: "واصل التمرير لإغلاق ظرف الدعوة ↓",
+      closingEyebrow: "بكل المحبّة والتقدير",
+      closingSubtitle: "بانتظار تشريفكم ومشاركتنا فرحتنا",
       closingCardLine1: "موعدنا معكم",
-      closingCardLine2: "٢٠ ديسمبر · 7:00 مساءً",
+      closingCardLine2: "20 ديسمبر 2026 · 7:00 مساءً",
       sealedWithLove: "خُتمت بكل محبّة · العودة للأعلى",
       announcedLang: "تم تغيير اللغة إلى العربية"
     }
   };
 
-  // DOM References
+  // DOM Elements
   const htmlEl = document.documentElement;
   const audioEl = document.getElementById("wedding-audio");
   const langToggleBtn = document.getElementById("lang-toggle");
@@ -176,17 +205,19 @@
   const langDots = document.querySelectorAll("[data-lang-dot]");
   const musicToggleBtn = document.getElementById("music-toggle");
   const vinylBtn = document.getElementById("vinyl-play-btn");
-  const vinylArcText = document.querySelector('[data-i18n="clickToPlay"]');
+  const vinylStatusEl = document.querySelector('[data-i18n="clickToPlay"]');
   const openEnvelopeBtn = document.getElementById("open-envelope-btn");
   const backToTopBtn = document.getElementById("back-to-top-btn");
   const announcerEl = document.getElementById("sr-announcer");
+  const scrollProgressBar = document.getElementById("scroll-progress-bar");
 
   let currentLang = detectInitialLanguage();
   let isUserMuted = false;
   let isAudioPlaying = false;
+  let wasPlayingBeforeHide = false;
 
   /* --------------------------------------------------------------------------
-     1. Language Detection & Trilingual Switching (EN / FR / AR)
+     1. Trilingual Switcher (English · Français · العربية)
      -------------------------------------------------------------------------- */
   function detectInitialLanguage() {
     const params = new URLSearchParams(window.location.search);
@@ -197,7 +228,7 @@
       const saved = localStorage.getItem("wedding_lang");
       if (saved && LANG_ORDER.includes(saved)) return saved;
     } catch (_) {
-      // Ignore storage errors in private browsing
+      // Ignore storage access errors
     }
 
     const browserLang = (navigator.language || "en").slice(0, 2).toLowerCase();
@@ -239,6 +270,11 @@
       dot.classList.toggle("is-active", dot.getAttribute("data-lang-dot") === lang);
     });
 
+    // Update letter monogram slightly in Arabic for cultural polish
+    document.querySelectorAll(".letter-monogram").forEach((el) => {
+      el.textContent = lang === "ar" ? "ي ✦ ر" : "Y & R";
+    });
+
     syncMusicControlsUI();
 
     try {
@@ -268,11 +304,11 @@
   }
 
   /* --------------------------------------------------------------------------
-     2. Continuous Background Marriage Song & Mute Controls
+     2. Background Marriage Song + Strict Forced Shutdown on Page Leave / Quit
      -------------------------------------------------------------------------- */
   function syncMusicControlsUI() {
     const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-    const active = isAudioPlaying && !isUserMuted;
+    const active = isAudioPlaying && !isUserMuted && audioEl && !audioEl.paused;
 
     if (musicToggleBtn) {
       musicToggleBtn.classList.toggle("is-muted", !active);
@@ -284,40 +320,60 @@
       vinylBtn.classList.toggle("is-spinning", active);
     }
 
-    if (vinylArcText) {
-      vinylArcText.textContent = active ? dict.nowPlaying : dict.clickToPlay;
+    if (vinylStatusEl) {
+      vinylStatusEl.textContent = active ? dict.nowPlaying : dict.clickToPlay;
     }
   }
 
   async function tryStartAudio() {
-    if (!audioEl || isUserMuted) return;
-    audioEl.volume = 0.55;
+    if (!audioEl || isUserMuted || document.hidden) return;
+    audioEl.muted = false;
+    audioEl.volume = 0.52;
     try {
       await audioEl.play();
       isAudioPlaying = true;
-      syncMusicControlsUI();
       removeUnlockListeners();
+      syncMusicControlsUI();
     } catch (_) {
-      // Browser blocked ungestured autoplay; keep listeners ready for first tap/click/key
       isAudioPlaying = false;
       syncMusicControlsUI();
     }
+  }
+
+  function forceStopAudioOnLeave(resetPosition = false) {
+    if (!audioEl) return;
+    if (!audioEl.paused) {
+      wasPlayingBeforeHide = !isUserMuted;
+    }
+    audioEl.pause();
+    if (resetPosition) {
+      audioEl.muted = true;
+      try {
+        audioEl.currentTime = 0;
+      } catch (_) {
+        // Ignore seek errors on unloaded media
+      }
+    }
+    isAudioPlaying = false;
+    syncMusicControlsUI();
   }
 
   function toggleMusicMute(event) {
     if (event) event.stopPropagation();
     if (!audioEl) return;
 
-    if (isAudioPlaying && !isUserMuted && !audioEl.paused) {
+    if (!audioEl.paused && !isUserMuted) {
       isUserMuted = true;
+      wasPlayingBeforeHide = false;
       audioEl.muted = true;
       audioEl.pause();
       isAudioPlaying = false;
       removeUnlockListeners();
+      syncMusicControlsUI();
     } else {
       isUserMuted = false;
       audioEl.muted = false;
-      audioEl.volume = 0.55;
+      audioEl.volume = 0.52;
       audioEl.play().then(() => {
         isAudioPlaying = true;
         syncMusicControlsUI();
@@ -326,34 +382,54 @@
         syncMusicControlsUI();
       });
     }
-    syncMusicControlsUI();
   }
 
+  // Unlock background music on first natural touch/tap/click/keypress if browser blocked initial autoplay
   const unlockEvents = ["pointerdown", "touchstart", "keydown", "click"];
-  function handleFirstInteraction() {
-    if (!isUserMuted && (!isAudioPlaying || (audioEl && audioEl.paused))) {
+  function handleFirstGesture() {
+    if (!isUserMuted && audioEl && audioEl.paused && !document.hidden) {
       tryStartAudio();
-    } else {
+    } else if (!audioEl || !audioEl.paused || isUserMuted) {
       removeUnlockListeners();
     }
   }
 
   function removeUnlockListeners() {
     unlockEvents.forEach((evt) => {
-      window.removeEventListener(evt, handleFirstInteraction, { capture: true });
+      window.removeEventListener(evt, handleFirstGesture, { capture: true });
     });
   }
 
   unlockEvents.forEach((evt) => {
-    window.addEventListener(evt, handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener(evt, handleFirstGesture, { capture: true, passive: true });
   });
 
   if (musicToggleBtn) musicToggleBtn.addEventListener("click", toggleMusicMute);
   if (vinylBtn) vinylBtn.addEventListener("click", toggleMusicMute);
 
-  // Resume smoothly if tab returns to foreground while unmuted
+  // STRICT SHUTDOWN whenever user quits, closes tab, switches tabs/apps, locks phone, or blurs window
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible" && !isUserMuted && audioEl && audioEl.paused) {
+    if (document.hidden) {
+      forceStopAudioOnLeave(false);
+    } else if (!isUserMuted && wasPlayingBeforeHide) {
+      wasPlayingBeforeHide = false;
+      tryStartAudio();
+    }
+  });
+
+  window.addEventListener("pagehide", () => forceStopAudioOnLeave(true));
+  window.addEventListener("beforeunload", () => forceStopAudioOnLeave(true));
+  window.addEventListener("unload", () => forceStopAudioOnLeave(true));
+  document.addEventListener("freeze", () => forceStopAudioOnLeave(false));
+
+  window.addEventListener("blur", () => {
+    // Shut down music immediately if user switches away to another window/app
+    forceStopAudioOnLeave(false);
+  });
+
+  window.addEventListener("focus", () => {
+    if (!document.hidden && !isUserMuted && wasPlayingBeforeHide) {
+      wasPlayingBeforeHide = false;
       tryStartAudio();
     }
   });
@@ -389,20 +465,249 @@
   setInterval(updateCountdown, 1000);
 
   /* --------------------------------------------------------------------------
-     4. Envelope Tap Actions & Scroll-Driven Fallback
+     4. Unified Responsive Dynamic Scroll Choreography Engine
+        Works seamlessly on Mobile Touch, Tablet & Desktop Viewports
      -------------------------------------------------------------------------- */
   const openingTrack = document.getElementById("opening-track");
   const closingTrack = document.getElementById("closing-track");
   const openingRig = document.querySelector("#opening-envelope .envelope-rig");
   const closingRig = document.querySelector("#closing-envelope .envelope-rig");
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const heroHeading = document.getElementById("hero-heading");
+  const closingHeading = document.getElementById("closing-heading");
+  const openingPrompt = document.getElementById("opening-prompt");
+  const heroTulip = document.getElementById("hero-tulip");
+  const closingTulip = document.getElementById("closing-tulip");
+  const petals = document.querySelectorAll(".petal");
+  const parallaxPhotos = document.querySelectorAll("[data-photo-parallax]");
+  const parallaxCards = document.querySelectorAll("[data-parallax]");
+  const timelineStage = document.getElementById("timeline-stage");
+  const timelineFill = document.getElementById("timeline-spine-fill");
+  const timelineNodes = document.querySelectorAll("[data-tl-node]");
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  function clamp01(v) {
+    return Math.min(1, Math.max(0, v));
+  }
+
+  function easeOutCubic(t) {
+    const c = clamp01(t);
+    return 1 - Math.pow(1 - c, 3);
+  }
+
+  function easeInOutCubic(t) {
+    const c = clamp01(t);
+    return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+  }
+
+  function mapRange(val, inMin, inMax, outMin, outMax, easeFn) {
+    const raw = clamp01((val - inMin) / (inMax - inMin));
+    const t = easeFn ? easeFn(raw) : raw;
+    return outMin + t * (outMax - outMin);
+  }
+
+  function getStickyTrackProgress(trackEl) {
+    if (!trackEl) return 0;
+    const rect = trackEl.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight || 1;
+    const runnable = Math.max(1, rect.height - vh);
+    return clamp01(-rect.top / runnable);
+  }
+
+  function renderOpeningStage(p) {
+    if (!openingRig) return;
+
+    // 1. Crimson wax seal lifts, tilts & parts cleanly
+    const sealOp = mapRange(p, 0.03, 0.23, 1, 0);
+    const sealScale = mapRange(p, 0.03, 0.23, 1, 1.22, easeOutCubic);
+    const sealY = mapRange(p, 0.03, 0.23, 0, -20, easeOutCubic);
+    const sealRot = mapRange(p, 0.03, 0.23, 0, -11);
+
+    // 2. Dusty slate-blue flap unfolds 0° -> 180° via seamless 90° tangent handoff
+    const frontDeg = mapRange(p, 0.12, 0.45, 0, 89.5, easeInOutCubic);
+    const frontOp = p <= 0.45 ? 1 : 0;
+    const backDeg = mapRange(p, 0.45, 0.75, -89.5, 0, easeOutCubic);
+    const backOp = p > 0.45 ? 1 : 0;
+
+    // 3. Envelope pocket settles slightly downward while ivory letter rises & scales into center screen
+    const rigShiftY = mapRange(p, 0.34, 0.90, 0, 17, easeInOutCubic);
+    const rigRot = mapRange(p, 0.15, 0.75, -1.2, 0, easeOutCubic);
+    const cardY = mapRange(p, 0.40, 0.93, 18, -58, easeOutCubic);
+    const cardScale = mapRange(p, 0.44, 0.93, 0.96, 1.04, easeOutCubic);
+
+    openingRig.style.setProperty("--seal-opacity", sealOp.toFixed(3));
+    openingRig.style.setProperty("--seal-scale", sealScale.toFixed(3));
+    openingRig.style.setProperty("--seal-y", `${sealY.toFixed(1)}px`);
+    openingRig.style.setProperty("--seal-rot", `${sealRot.toFixed(1)}deg`);
+    openingRig.style.setProperty("--flap-front-deg", `${frontDeg.toFixed(2)}deg`);
+    openingRig.style.setProperty("--flap-front-opacity", String(frontOp));
+    openingRig.style.setProperty("--flap-back-deg", `${backDeg.toFixed(2)}deg`);
+    openingRig.style.setProperty("--flap-back-opacity", String(backOp));
+    openingRig.style.setProperty("--rig-shift-y", `${rigShiftY.toFixed(2)}%`);
+    openingRig.style.setProperty("--rig-rot", `${rigRot.toFixed(2)}deg`);
+    openingRig.style.setProperty("--card-shift-y", `${cardY.toFixed(2)}%`);
+    openingRig.style.setProperty("--card-scale", cardScale.toFixed(3));
+
+    if (openEnvelopeBtn) {
+      openEnvelopeBtn.style.pointerEvents = p > 0.22 ? "none" : "auto";
+    }
+
+    // Hero heading floats gently upward so rising letter never crowds small mobile screens
+    if (heroHeading) {
+      const headY = mapRange(p, 0.25, 0.88, 0, -24, easeOutCubic);
+      const headScale = mapRange(p, 0.25, 0.88, 1, 0.93, easeOutCubic);
+      const headOp = mapRange(p, 0.35, 0.92, 1, 0.25);
+      heroHeading.style.setProperty("--heading-y", `${headY.toFixed(1)}px`);
+      heroHeading.style.setProperty("--heading-scale", headScale.toFixed(3));
+      heroHeading.style.setProperty("--heading-opacity", headOp.toFixed(3));
+    }
+
+    if (openingPrompt) {
+      openingPrompt.style.setProperty("--prompt-opacity", mapRange(p, 0.02, 0.2, 1, 0).toFixed(3));
+    }
+
+    if (heroTulip) {
+      heroTulip.style.setProperty("--tulip-y", `${(p * 34).toFixed(1)}px`);
+    }
+
+    petals.forEach((petal, idx) => {
+      const speed = (idx % 2 === 0 ? -1 : 1) * (28 + idx * 14);
+      petal.style.setProperty("--petal-y", `${(p * speed).toFixed(1)}px`);
+      petal.style.setProperty("--petal-r", `${(20 + idx * 25 + p * 65).toFixed(1)}deg`);
+    });
+  }
+
+  function renderClosingStage(p) {
+    if (!closingRig) return;
+
+    // 1. Keepsake card glides smoothly back down inside the slate-blue pocket
+    const cardY = mapRange(p, 0.06, 0.50, -58, 18, easeInOutCubic);
+    const cardScale = mapRange(p, 0.06, 0.50, 1.03, 0.96, easeInOutCubic);
+    const rigShiftY = mapRange(p, 0.20, 0.78, 16, 0, easeInOutCubic);
+    const rigRot = mapRange(p, 0.45, 0.88, 0, -1.0, easeOutCubic);
+
+    // 2. Top flap folds down 180° -> 0°
+    const backDeg = mapRange(p, 0.44, 0.67, 0, -89.5, easeInOutCubic);
+    const backOp = p <= 0.67 ? 1 : 0;
+    const frontDeg = mapRange(p, 0.67, 0.89, 89.5, 0, easeOutCubic);
+    const frontOp = p > 0.67 ? 1 : 0;
+
+    // 3. Crimson botanical wax seal stamps back onto the closed flap
+    const sealOp = mapRange(p, 0.82, 0.97, 0, 1);
+    const sealScale = mapRange(p, 0.82, 0.97, 1.24, 1, easeOutCubic);
+    const sealY = mapRange(p, 0.82, 0.97, -18, 0, easeOutCubic);
+    const sealRot = mapRange(p, 0.82, 0.97, -9, 0, easeOutCubic);
+
+    closingRig.style.setProperty("--card-shift-y", `${cardY.toFixed(2)}%`);
+    closingRig.style.setProperty("--card-scale", cardScale.toFixed(3));
+    closingRig.style.setProperty("--rig-shift-y", `${rigShiftY.toFixed(2)}%`);
+    closingRig.style.setProperty("--rig-rot", `${rigRot.toFixed(2)}deg`);
+    closingRig.style.setProperty("--flap-back-deg", `${backDeg.toFixed(2)}deg`);
+    closingRig.style.setProperty("--flap-back-opacity", String(backOp));
+    closingRig.style.setProperty("--flap-front-deg", `${frontDeg.toFixed(2)}deg`);
+    closingRig.style.setProperty("--flap-front-opacity", String(frontOp));
+    closingRig.style.setProperty("--seal-opacity", sealOp.toFixed(3));
+    closingRig.style.setProperty("--seal-scale", sealScale.toFixed(3));
+    closingRig.style.setProperty("--seal-y", `${sealY.toFixed(1)}px`);
+    closingRig.style.setProperty("--seal-rot", `${sealRot.toFixed(1)}deg`);
+
+    if (closingHeading) {
+      const headY = mapRange(p, 0.05, 0.65, -14, 0, easeOutCubic);
+      closingHeading.style.setProperty("--heading-y", `${headY.toFixed(1)}px`);
+    }
+
+    if (closingTulip) {
+      closingTulip.style.setProperty("--tulip-y", `${((1 - p) * 28).toFixed(1)}px`);
+    }
+  }
+
+  function renderScrollExtras() {
+    const vh = window.innerHeight || document.documentElement.clientHeight || 1;
+    const docHeight = Math.max(1, document.documentElement.scrollHeight - vh);
+    const pageProgress = clamp01(window.scrollY / docHeight);
+
+    if (scrollProgressBar) {
+      scrollProgressBar.style.transform = `scaleX(${pageProgress.toFixed(4)})`;
+    }
+
+    // Golden Timeline Thread & Diamond Milestones
+    if (timelineStage && timelineFill) {
+      const rect = timelineStage.getBoundingClientRect();
+      const triggerY = vh * 0.64;
+      const tlProg = clamp01((triggerY - rect.top) / Math.max(1, rect.height));
+      timelineFill.style.transform = `scaleY(${tlProg.toFixed(4)})`;
+
+      timelineNodes.forEach((node) => {
+        const nRect = node.getBoundingClientRect();
+        node.classList.toggle("is-lit", nRect.top + 36 <= triggerY);
+      });
+    }
+
+    if (reducedMotionQuery.matches) return;
+
+    // Subtle Editorial Window Photo Parallax
+    parallaxPhotos.forEach((img) => {
+      const factor = parseFloat(img.getAttribute("data-photo-parallax") || "0.14");
+      const rect = img.parentElement.getBoundingClientRect();
+      const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+      const shift = Math.max(-28, Math.min(28, -centerOffset * factor * 160));
+      img.style.setProperty("--photo-y", `${shift.toFixed(1)}px`);
+    });
+
+    parallaxCards.forEach((card) => {
+      if (!card.classList.contains("is-visible")) return;
+      const factor = parseFloat(card.getAttribute("data-parallax") || "0");
+      const rect = card.getBoundingClientRect();
+      const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+      const shift = Math.max(-18, Math.min(18, centerOffset * factor * 180));
+      card.style.setProperty("--parallax-offset", `${shift.toFixed(1)}px`);
+    });
+  }
+
+  // Silky Inertial Scroll Loop (60/120fps with auto-sleep at rest)
+  let smoothOpen = getStickyTrackProgress(openingTrack);
+  let smoothClose = getStickyTrackProgress(closingTrack);
+  let rafId = null;
+
+  function tickScrollChoreography() {
+    const targetOpen = getStickyTrackProgress(openingTrack);
+    const targetClose = getStickyTrackProgress(closingTrack);
+    const damping = reducedMotionQuery.matches ? 1 : 0.22;
+
+    smoothOpen += (targetOpen - smoothOpen) * damping;
+    smoothClose += (targetClose - smoothClose) * damping;
+
+    if (Math.abs(targetOpen - smoothOpen) < 0.0007) smoothOpen = targetOpen;
+    if (Math.abs(targetClose - smoothClose) < 0.0007) smoothClose = targetClose;
+
+    renderOpeningStage(smoothOpen);
+    renderClosingStage(smoothClose);
+    renderScrollExtras();
+
+    if (smoothOpen !== targetOpen || smoothClose !== targetClose) {
+      rafId = window.requestAnimationFrame(tickScrollChoreography);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function requestChoreographyTick() {
+    if (rafId === null) {
+      rafId = window.requestAnimationFrame(tickScrollChoreography);
+    }
+  }
+
+  window.addEventListener("scroll", requestChoreographyTick, { passive: true });
+  window.addEventListener("resize", requestChoreographyTick, { passive: true });
+  window.addEventListener("orientationchange", requestChoreographyTick, { passive: true });
+
+  // Tap-to-Open Wax Seal & Replay-from-Top Actions
   if (openEnvelopeBtn && openingTrack) {
     openEnvelopeBtn.addEventListener("click", () => {
-      const targetScroll = openingTrack.offsetTop + Math.max(0, openingTrack.offsetHeight - window.innerHeight * 0.92);
+      const vh = window.innerHeight || 700;
+      const targetTop = openingTrack.offsetTop + Math.max(0, openingTrack.offsetHeight - vh * 0.96);
       window.scrollTo({
-        top: targetScroll,
-        behavior: prefersReducedMotion.matches ? "auto" : "smooth"
+        top: targetTop,
+        behavior: reducedMotionQuery.matches ? "auto" : "smooth"
       });
     });
   }
@@ -411,101 +716,16 @@
     backToTopBtn.addEventListener("click", () => {
       window.scrollTo({
         top: 0,
-        behavior: prefersReducedMotion.matches ? "auto" : "smooth"
+        behavior: reducedMotionQuery.matches ? "auto" : "smooth"
       });
     });
   }
 
-  // Fallback for browsers without native CSS Scroll-Driven Animations (`animation-timeline` + `animation-range`)
-  const supportsNativeScrollTimeline =
-    typeof CSS !== "undefined" &&
-    typeof CSS.supports === "function" &&
-    CSS.supports("(animation-timeline: scroll()) and (animation-range: 0% 100%)");
-
-  function clamp01(val) {
-    return Math.min(1, Math.max(0, val));
-  }
-
-  function mapRange(p, inMin, inMax, outMin, outMax) {
-    const t = clamp01((p - inMin) / (inMax - inMin));
-    return outMin + t * (outMax - outMin);
-  }
-
-  function getStickyProgress(trackEl) {
-    if (!trackEl) return 0;
-    const rect = trackEl.getBoundingClientRect();
-    const scrollable = Math.max(1, rect.height - window.innerHeight);
-    return clamp01(-rect.top / scrollable);
-  }
-
-  function applyOpeningFallback(p) {
-    if (!openingRig) return;
-    const sealOp = mapRange(p, 0.06, 0.24, 1, 0);
-    const sealScale = mapRange(p, 0.06, 0.24, 1, 1.14);
-    const sealY = mapRange(p, 0.06, 0.24, 0, -16);
-
-    const frontDeg = mapRange(p, 0.12, 0.45, 0, 89.5);
-    const frontOp = p <= 0.45 ? 1 : 0;
-
-    const backDeg = mapRange(p, 0.45, 0.74, -89.5, 0);
-    const backOp = p > 0.45 ? 1 : 0;
-
-    const cardY = mapRange(p, 0.46, 0.92, 8, -52);
-
-    openingRig.style.setProperty("--seal-opacity", sealOp.toFixed(3));
-    openingRig.style.setProperty("--seal-scale", sealScale.toFixed(3));
-    openingRig.style.setProperty("--seal-y", `${sealY.toFixed(1)}px`);
-    openingRig.style.setProperty("--flap-front-deg", `${frontDeg.toFixed(2)}deg`);
-    openingRig.style.setProperty("--flap-front-opacity", String(frontOp));
-    openingRig.style.setProperty("--flap-back-deg", `${backDeg.toFixed(2)}deg`);
-    openingRig.style.setProperty("--flap-back-opacity", String(backOp));
-    openingRig.style.setProperty("--card-shift-y", `${cardY.toFixed(2)}%`);
-  }
-
-  function applyClosingFallback(p) {
-    if (!closingRig) return;
-    const cardY = mapRange(p, 0.10, 0.50, -52, 8);
-    const backDeg = mapRange(p, 0.42, 0.66, 0, -89.5);
-    const backOp = p <= 0.66 ? 1 : 0;
-
-    const frontDeg = mapRange(p, 0.66, 0.88, 89.5, 0);
-    const frontOp = p > 0.66 ? 1 : 0;
-
-    const sealOp = mapRange(p, 0.80, 0.96, 0, 1);
-    const sealScale = mapRange(p, 0.80, 0.96, 1.16, 1);
-    const sealY = mapRange(p, 0.80, 0.96, -14, 0);
-
-    closingRig.style.setProperty("--card-shift-y", `${cardY.toFixed(2)}%`);
-    closingRig.style.setProperty("--flap-back-deg", `${backDeg.toFixed(2)}deg`);
-    closingRig.style.setProperty("--flap-back-opacity", String(backOp));
-    closingRig.style.setProperty("--flap-front-deg", `${frontDeg.toFixed(2)}deg`);
-    closingRig.style.setProperty("--flap-front-opacity", String(frontOp));
-    closingRig.style.setProperty("--seal-opacity", sealOp.toFixed(3));
-    closingRig.style.setProperty("--seal-scale", sealScale.toFixed(3));
-    closingRig.style.setProperty("--seal-y", `${sealY.toFixed(1)}px`);
-  }
-
-  if (!supportsNativeScrollTimeline && !prefersReducedMotion.matches) {
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(() => {
-        applyOpeningFallback(getStickyProgress(openingTrack));
-        applyClosingFallback(getStickyProgress(closingTrack));
-        ticking = false;
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    onScroll();
-  }
-
   /* --------------------------------------------------------------------------
-     5. Gentle Entry Reveals via IntersectionObserver
+     5. Staggered Scroll Entry Reveals
      -------------------------------------------------------------------------- */
-  const revealEls = document.querySelectorAll(".reveal-on-scroll");
-  if ("IntersectionObserver" in window && !prefersReducedMotion.matches) {
+  const revealItems = document.querySelectorAll(".reveal-item");
+  if ("IntersectionObserver" in window && !reducedMotionQuery.matches) {
     const revealObserver = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
@@ -515,14 +735,17 @@
           }
         });
       },
-      { threshold: 0.14, rootMargin: "0px 0px -6% 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -5% 0px" }
     );
-    revealEls.forEach((el) => revealObserver.observe(el));
+    revealItems.forEach((el) => revealObserver.observe(el));
   } else {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
+    revealItems.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // Initialize language & start background music
+  // Boot
   applyLanguage(currentLang, false);
+  renderOpeningStage(smoothOpen);
+  renderClosingStage(smoothClose);
+  renderScrollExtras();
   tryStartAudio();
 })();
