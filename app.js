@@ -528,11 +528,13 @@
     const backDeg = mapRange(p, 0.45, 0.75, -89.5, 0, easeOutCubic);
     const backOp = p > 0.45 ? 1 : 0;
 
-    // 3. Envelope pocket settles slightly downward while ivory letter rises & scales into center screen
-    const rigShiftY = mapRange(p, 0.34, 0.90, 0, 17, easeInOutCubic);
+    // 3. Envelope pocket shifts gently downward while ivory letter rises 100% clear above pocket folds
+    const isCompact = (window.innerWidth || 1024) <= 560;
+    const maxRigShift = isCompact ? 34 : 26;
+    const rigShiftY = mapRange(p, 0.32, 0.90, 0, maxRigShift, easeInOutCubic);
     const rigRot = mapRange(p, 0.15, 0.75, -1.2, 0, easeOutCubic);
-    const cardY = mapRange(p, 0.40, 0.93, 18, -58, easeOutCubic);
-    const cardScale = mapRange(p, 0.44, 0.93, 0.96, 1.04, easeOutCubic);
+    const cardDrop = mapRange(p, 0.38, 0.92, 106, 0, easeOutCubic);
+    const cardScale = mapRange(p, 0.44, 0.92, 0.96, 1.02, easeOutCubic);
 
     openingRig.style.setProperty("--seal-opacity", sealOp.toFixed(3));
     openingRig.style.setProperty("--seal-scale", sealScale.toFixed(3));
@@ -544,7 +546,7 @@
     openingRig.style.setProperty("--flap-back-opacity", String(backOp));
     openingRig.style.setProperty("--rig-shift-y", `${rigShiftY.toFixed(2)}%`);
     openingRig.style.setProperty("--rig-rot", `${rigRot.toFixed(2)}deg`);
-    openingRig.style.setProperty("--card-shift-y", `${cardY.toFixed(2)}%`);
+    openingRig.style.setProperty("--card-drop", `${cardDrop.toFixed(2)}%`);
     openingRig.style.setProperty("--card-scale", cardScale.toFixed(3));
 
     if (openEnvelopeBtn) {
@@ -553,9 +555,9 @@
 
     // Hero heading floats gently upward so rising letter never crowds small mobile screens
     if (heroHeading) {
-      const headY = mapRange(p, 0.25, 0.88, 0, -24, easeOutCubic);
-      const headScale = mapRange(p, 0.25, 0.88, 1, 0.93, easeOutCubic);
-      const headOp = mapRange(p, 0.35, 0.92, 1, 0.25);
+      const headY = mapRange(p, 0.25, 0.88, 0, isCompact ? -30 : -24, easeOutCubic);
+      const headScale = mapRange(p, 0.25, 0.88, 1, 0.92, easeOutCubic);
+      const headOp = mapRange(p, 0.32, 0.88, 1, isCompact ? 0.12 : 0.25);
       heroHeading.style.setProperty("--heading-y", `${headY.toFixed(1)}px`);
       heroHeading.style.setProperty("--heading-scale", headScale.toFixed(3));
       heroHeading.style.setProperty("--heading-opacity", headOp.toFixed(3));
@@ -579,10 +581,13 @@
   function renderClosingStage(p) {
     if (!closingRig) return;
 
-    // 1. Keepsake card glides smoothly back down inside the slate-blue pocket
-    const cardY = mapRange(p, 0.06, 0.50, -58, 18, easeInOutCubic);
-    const cardScale = mapRange(p, 0.06, 0.50, 1.03, 0.96, easeInOutCubic);
-    const rigShiftY = mapRange(p, 0.20, 0.78, 16, 0, easeInOutCubic);
+    const isCompact = (window.innerWidth || 1024) <= 560;
+    const startRigShift = isCompact ? 32 : 25;
+
+    // 1. Keepsake card glides smoothly from 100% clear (0%) back down inside pocket (106%)
+    const cardDrop = mapRange(p, 0.06, 0.50, 0, 106, easeInOutCubic);
+    const cardScale = mapRange(p, 0.06, 0.50, 1.02, 0.96, easeInOutCubic);
+    const rigShiftY = mapRange(p, 0.16, 0.78, startRigShift, 0, easeInOutCubic);
     const rigRot = mapRange(p, 0.45, 0.88, 0, -1.0, easeOutCubic);
 
     // 2. Top flap folds down 180° -> 0°
@@ -597,7 +602,7 @@
     const sealY = mapRange(p, 0.82, 0.97, -18, 0, easeOutCubic);
     const sealRot = mapRange(p, 0.82, 0.97, -9, 0, easeOutCubic);
 
-    closingRig.style.setProperty("--card-shift-y", `${cardY.toFixed(2)}%`);
+    closingRig.style.setProperty("--card-drop", `${cardDrop.toFixed(2)}%`);
     closingRig.style.setProperty("--card-scale", cardScale.toFixed(3));
     closingRig.style.setProperty("--rig-shift-y", `${rigShiftY.toFixed(2)}%`);
     closingRig.style.setProperty("--rig-rot", `${rigRot.toFixed(2)}deg`);
@@ -611,8 +616,10 @@
     closingRig.style.setProperty("--seal-rot", `${sealRot.toFixed(1)}deg`);
 
     if (closingHeading) {
-      const headY = mapRange(p, 0.05, 0.65, -14, 0, easeOutCubic);
+      const headY = mapRange(p, 0.05, 0.58, isCompact ? -22 : -14, 0, easeOutCubic);
+      const headOp = mapRange(p, 0.05, 0.52, isCompact ? 0.18 : 0.45, 1);
       closingHeading.style.setProperty("--heading-y", `${headY.toFixed(1)}px`);
+      closingHeading.style.setProperty("--heading-opacity", headOp.toFixed(3));
     }
 
     if (closingTulip) {
