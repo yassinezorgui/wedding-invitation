@@ -1,0 +1,19 @@
+# Youssef & Rania — Wedding Invitation (GitHub Pages)
+
+A static, vintage-romantic trilingual wedding invitation (**English**, **Français**, **العربية**) adapted from the Canva invitation suite, featuring:
+
+- **Scroll-Driven Envelope Choreography**: The dusty-blue wax-sealed envelope unfolds and slides out the invitation card as you scroll from the top, and tucks the card back inside and re-seals with the crimson botanical wax seal as you scroll to the bottom.
+- **3 Languages (`EN` · `FR` · `AR`)**: Instant 1-tap toggle via the side medallion button (or share directly via `?lang=ar`, `?lang=fr`, or `?lang=en`), with full RTL support and classical Arabic Ruq'ah & Naskh calligraphy.
+- **Continuous Background Marriage Song**: Warm looping instrumental wedding song (`assets/audio/wedding-song.mp3`) with a discreet side mute button synced with the vintage vinyl record.
+- **Clickable Venue Minimap**: Custom warm-toned street minimap of **Salle des Fêtes Militaire, Denden** that opens the exact Google Maps location link (`https://maps.app.goo.gl/kQB45m8VNh1JELJR9?g_st=ac`).
+
+## Publishing to GitHub Pages
+
+1. Push the contents of this folder (`index.html`, `styles.css`, `app.js`, `.nojekyll`, and `assets/`) to a GitHub repository.
+2. In your GitHub repository, open **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**, select your branch (`main`) and `/ (root)`, and click **Save**.
+
+## Quick Customization
+
+- **Wedding Date**: Edit `WEDDING_DATE_ISO` at the top of `app.js`.
+- **Custom Song**: Replace `assets/audio/wedding-song.mp3` with any `.mp3` file of the same name.

@@ -1,0 +1,1553 @@
+/* ==========================================================================
+   Youssef & Rania — Vintage Wedding Invitation Suite
+   Timeless Letterpress & Botanical Aesthetics · English / Français / العربية
+   ========================================================================== */
+
+:root {
+  /* Paper & Stationery Palette (matched to Canva pages) */
+  --ivory-paper: #F3EEE2;
+  --ivory-card: #FCFBF7;
+  --parchment-sand: #EAE5D9;
+  --parchment-band: #EFE5CE;
+  --bridal-linen: #FAF8F4;
+
+  /* Ink & Accent Colors */
+  --royal-blue: #1F358E;
+  --royal-blue-soft: #2E48A4;
+  --rosewood: #9E6B60;
+  --crimson-wax: #781F17;
+  --slate-blue: #456985;
+  --slate-blue-deep: #35546D;
+  --powder-blue: #A6C6DB;
+  --blush-pink: #E6A0A7;
+  --blush-deep: #C56F78;
+  --antique-gold: #B68D3B;
+  --ink-dark: #231F20;
+  --ink-muted: #5C534B;
+
+  /* Font Stacks (Latin default; overridden cleanly for Arabic) */
+  --font-display: "Pinyon Script", Georgia, serif;
+  --font-script: "Great Vibes", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+
+  /* Subtle Linen Paper Grain Data URI */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+
+  /* Pastel Blush 6-Petal Blossoms Pattern (Page 2 Scrapbook Backdrop) */
+  --blossom-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%23F7E2E4' opacity='0.78'%3E%3Cg transform='translate(38,44)'%3E%3Cellipse rx='4.5' ry='12'/%3E%3Cellipse rx='4.5' ry='12' transform='rotate(60)'/%3E%3Cellipse rx='4.5' ry='12' transform='rotate(120)'/%3E%3Ccircle r='3.2' fill='%23F2D2D6'/%3E%3C/g%3E%3Cg transform='translate(172,86) scale(0.85)'%3E%3Cellipse rx='4.5' ry='12'/%3E%3Cellipse rx='4.5' ry='12' transform='rotate(60)'/%3E%3Cellipse rx='4.5' ry='12' transform='rotate(120)'/%3E%3Ccircle r='3.2' fill='%23F2D2D6'/%3E%3C/g%3E%3Cg transform='translate(96,178) scale(0.92)'%3E%3Cellipse rx='4.5' ry='12'/%3E%3Cellipse rx='4.5' ry='12' transform='rotate(60)'/%3E%3Cellipse rx='4.5' ry='12' transform='rotate(120)'/%3E%3Ccircle r='3.2' fill='%23F2D2D6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Arabic Typography Overrides — Classical Ruq'ah & Naskh Calligraphy */
+html[lang="ar"] {
+  --font-display: "Aref Ruqaa", "Amiri", serif;
+  --font-script: "Aref Ruqaa", "Amiri", serif;
+  --font-serif: "Amiri", Georgia, serif;
+}
+
+/* Crucial: Never apply positive letter-spacing to Arabic script ligatures */
+html[lang="ar"],
+html[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ivory-paper);
+  color: var(--ink-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink-dark);
+  background-color: var(--ivory-paper);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+/* Accessible Visually Hidden Utility (Modern Web Guidance) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1.1rem;
+  background: var(--ivory-card);
+  color: var(--royal-blue);
+  border: 2px solid var(--royal-blue);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* High-contrast accessible focus ring */
+:where(a:any-link, button):focus-visible {
+  outline: 2.5px solid var(--royal-blue);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Paper Surface Treatments
+   ========================================================================== */
+.paper-ivory {
+  background-color: var(--ivory-paper);
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 253, 248, 0.55) 0%, rgba(232, 224, 207, 0.35) 100%),
+    var(--paper-grain);
+}
+
+.paper-parchment-blossoms {
+  background-color: var(--parchment-sand);
+  background-image: var(--blossom-pattern), var(--paper-grain);
+  background-size: 220px 220px, 160px 160px;
+}
+
+.paper-bridal-linen {
+  background-color: var(--bridal-linen);
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(236, 229, 216, 0.42) 0%, transparent 48%),
+    radial-gradient(circle at 84% 78%, rgba(236, 229, 216, 0.42) 0%, transparent 48%),
+    var(--paper-grain);
+}
+
+/* ==========================================================================
+   Two Small Aesthetic Side Buttons (Language Toggle & Music Mute)
+   ========================================================================== */
+.side-controls {
+  position: fixed;
+  right: clamp(0.65rem, 1.8vw, 1.25rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.side-btn {
+  position: relative;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(182, 141, 59, 0.48);
+  background: rgba(252, 250, 244, 0.92);
+  color: var(--slate-blue-deep);
+  box-shadow:
+    0 6px 18px rgba(34, 42, 54, 0.12),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.side-btn:hover {
+  background: #FFFDF9;
+  border-color: var(--antique-gold);
+  color: var(--royal-blue);
+}
+
+.side-btn:active {
+  transform: scale(0.95);
+}
+
+.side-btn-code {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--royal-blue);
+}
+
+.side-btn-dots {
+  display: flex;
+  gap: 3px;
+}
+
+.lang-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(69, 105, 133, 0.28);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.lang-dot.is-active {
+  background: var(--crimson-wax);
+  transform: scale(1.25);
+}
+
+.side-btn svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+#music-toggle .icon-music-off {
+  display: none;
+}
+
+#music-toggle.is-muted .icon-music-on {
+  display: none;
+}
+
+#music-toggle.is-muted .icon-music-off {
+  display: block;
+  color: var(--rosewood);
+}
+
+.sound-pulse {
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  border: 1px solid rgba(182, 141, 59, 0.45);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #music-toggle.is-playing:not(.is-muted) .sound-pulse {
+    animation: gentle-ring 2.8s ease-out infinite;
+  }
+}
+
+@keyframes gentle-ring {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   ACT I & ACT IV — Sticky Envelope Stages & 3D Envelope Rig
+   ========================================================================== */
+.envelope-scroll-track {
+  position: relative;
+  min-height: 265svh;
+}
+
+.envelope-sticky-stage {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 3.5vh, 2.5rem) clamp(1rem, 4vw, 3rem);
+  overflow: clip;
+  isolation: isolate;
+}
+
+.hero-heading,
+.closing-heading {
+  text-align: center;
+  z-index: 5;
+  max-width: 44rem;
+}
+
+.hero-heading h1 {
+  margin: 0;
+  font-weight: 400;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.couple-display {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.5rem + 4.4vw, 5.2rem);
+  line-height: 1.12;
+  color: var(--royal-blue);
+  text-wrap: balance;
+}
+
+html[lang="ar"] .couple-display {
+  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.4rem);
+  line-height: 1.35;
+}
+
+.couple-subtitle {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 1.05rem + 1.8vw, 2.5rem);
+  line-height: 1.25;
+  color: var(--rosewood);
+}
+
+html[lang="ar"] .couple-subtitle {
+  font-size: clamp(1.35rem, 1rem + 1.4vw, 2.15rem);
+  line-height: 1.45;
+}
+
+/* 3D Envelope Rig */
+.envelope-scene {
+  position: relative;
+  z-index: 4;
+  width: min(84vw, 29.5rem);
+  margin-block: auto;
+  /* Reserve breathing room above envelope for unfolded top flap & rising card */
+  padding-top: clamp(3.5rem, 9vh, 6.2rem);
+}
+
+.envelope-rig {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 600 / 396;
+  /* Driven by either native CSS view-timeline or JS --env-progress [0..1] */
+  --flap-front-deg: 0deg;
+  --flap-front-opacity: 1;
+  --flap-back-deg: -89.5deg;
+  --flap-back-opacity: 0;
+  --card-shift-y: 8%;
+  --seal-opacity: 1;
+  --seal-scale: 1;
+  --seal-y: 0px;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #8FB4CE 0%, #6D95B3 45%, #466B88 100%);
+  border-radius: 3px;
+  box-shadow:
+    0 22px 42px -14px rgba(20, 35, 52, 0.34),
+    0 6px 14px rgba(20, 35, 52, 0.16);
+}
+
+.envelope-liner-pattern {
+  position: absolute;
+  inset: 6px 8px 35% 8px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(252, 250, 245, 0.42), rgba(182, 210, 229, 0.2)),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.14) 0 2px, transparent 2px 10px);
+  border-radius: 2px;
+}
+
+/* Back Half of Top Flap (unfolds 90° -> 180° upward, stays behind rising card) */
+.envelope-flap-back {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 99.5%;
+  height: 57.5%;
+  z-index: 1;
+  transform-origin: 50% 100%;
+  transform: perspective(1100px) rotateX(var(--flap-back-deg));
+  opacity: var(--flap-back-opacity);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.envelope-flap-back svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Card Slot: allows card to rise high above top edge while clipping cleanly at pocket bottom */
+.envelope-card-slot {
+  position: absolute;
+  top: -86%;
+  left: 6.5%;
+  right: 6.5%;
+  bottom: 4.5%;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.invitation-letter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-block-size: 46%;
+  background: var(--ivory-card);
+  background-image: var(--paper-grain);
+  border: 1px solid rgba(182, 141, 59, 0.36);
+  border-radius: 3px;
+  box-shadow: 0 8px 24px rgba(22, 34, 49, 0.16);
+  padding: clamp(0.85rem, 2.2vw, 1.45rem);
+  transform: translate3d(0, var(--card-shift-y), 0);
+  will-change: transform;
+}
+
+.letter-inner-frame {
+  border: 1px solid rgba(182, 141, 59, 0.42);
+  padding: clamp(0.75rem, 2vw, 1.25rem) clamp(0.6rem, 1.8vw, 1.1rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+}
+
+.letter-line {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.2rem, 0.9rem + 1.2vw, 1.85rem);
+  line-height: 1.25;
+  color: var(--ink-dark);
+}
+
+.letter-preposition {
+  font-size: clamp(1.05rem, 0.85rem + 0.9vw, 1.5rem);
+  color: var(--ink-muted);
+}
+
+.letter-couple {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.45rem, 1.05rem + 1.5vw, 2.25rem);
+  line-height: 1.25;
+  color: var(--royal-blue);
+}
+
+/* Front Pocket Folds (z-index: 3 — sits in front of rising card) */
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Closed Front Half of Top Flap (0° -> 90°, z-index: 4 — sits in front of pocket) */
+.envelope-flap-front {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58.5%;
+  z-index: 4;
+  transform-origin: 50% 0%;
+  transform: perspective(1100px) rotateX(var(--flap-front-deg));
+  opacity: var(--flap-front-opacity);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.envelope-flap-front svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Crimson Botanical Wax Seal */
+.wax-seal-btn {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  z-index: 5;
+  width: clamp(4.6rem, 17vw, 6.8rem);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  transform: translate3d(-50%, calc(-50% + var(--seal-y)), 0) scale(var(--seal-scale));
+  opacity: var(--seal-opacity);
+  will-change: transform, opacity;
+  filter: drop-shadow(0 8px 12px rgba(26, 14, 12, 0.36));
+}
+
+button.wax-seal-btn {
+  cursor: pointer;
+}
+
+button.wax-seal-btn:hover img {
+  transform: scale(1.04);
+}
+
+.wax-seal-btn img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.25s ease;
+}
+
+/* Closing Envelope Initial Variables (starts open, closes on scroll) */
+#closing-envelope .envelope-rig {
+  --flap-front-deg: 89.5deg;
+  --flap-front-opacity: 0;
+  --flap-back-deg: 0deg;
+  --flap-back-opacity: 1;
+  --card-shift-y: -52%;
+  --seal-opacity: 0;
+  --seal-scale: 1.16;
+  --seal-y: -12px;
+}
+
+/* Prompt & Return Footer */
+.envelope-prompt,
+.closing-footer {
+  position: relative;
+  z-index: 5;
+  margin: 0;
+  text-align: center;
+}
+
+.envelope-prompt {
+  font-family: var(--font-script);
+  font-size: clamp(1.35rem, 1.05rem + 1.2vw, 2rem);
+  color: var(--rosewood);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.prompt-chevron {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prompt-chevron {
+    animation: float-down 1.9s ease-in-out infinite;
+  }
+}
+
+@keyframes float-down {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(4px); }
+}
+
+.return-top-btn {
+  appearance: none;
+  border: 1px solid rgba(182, 141, 59, 0.5);
+  background: rgba(252, 251, 247, 0.85);
+  color: var(--rosewood);
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.15rem);
+  font-weight: 600;
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.return-top-btn:hover {
+  background: var(--ivory-card);
+  color: var(--royal-blue);
+  border-color: var(--royal-blue);
+}
+
+/* Vintage Crimson Botanical Tulip (Page 1 & Closing Frame) */
+.botanical-tulip {
+  position: absolute;
+  right: clamp(0.5rem, 5vw, 5.5rem);
+  bottom: -0.75rem;
+  width: clamp(7.5rem, 18vw, 15.5rem);
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 18px rgba(45, 34, 26, 0.12));
+}
+
+/* ==========================================================================
+   Native CSS Scroll-Driven Animations (Modern Web Guidance `scrollytelling`)
+   ========================================================================== */
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      timeline-scope: --open-env-tl, --close-env-tl;
+    }
+
+    .opening-track {
+      view-timeline: --open-env-tl block;
+    }
+
+    .closing-track {
+      view-timeline: --close-env-tl block;
+    }
+
+    /* --- Opening Envelope Keyframes (0% -> 100% of sticky opening track) --- */
+    @keyframes open-seal-anim {
+      0%, 6% {
+        opacity: 1;
+        transform: translate3d(-50%, -50%, 0) scale(1);
+      }
+      24%, 100% {
+        opacity: 0;
+        transform: translate3d(-50%, calc(-50% - 16px), 0) scale(1.14);
+      }
+    }
+
+    @keyframes open-flap-front-anim {
+      0%, 12% {
+        opacity: 1;
+        transform: perspective(1100px) rotateX(0deg);
+      }
+      45% {
+        opacity: 1;
+        transform: perspective(1100px) rotateX(89.5deg);
+      }
+      45.1%, 100% {
+        opacity: 0;
+        transform: perspective(1100px) rotateX(89.5deg);
+      }
+    }
+
+    @keyframes open-flap-back-anim {
+      0%, 45% {
+        opacity: 0;
+        transform: perspective(1100px) rotateX(-89.5deg);
+      }
+      45.1% {
+        opacity: 1;
+        transform: perspective(1100px) rotateX(-89.5deg);
+      }
+      74%, 100% {
+        opacity: 1;
+        transform: perspective(1100px) rotateX(0deg);
+      }
+    }
+
+    @keyframes open-letter-rise-anim {
+      0%, 46% {
+        transform: translate3d(0, 8%, 0);
+      }
+      92%, 100% {
+        transform: translate3d(0, -52%, 0);
+      }
+    }
+
+    @keyframes fade-prompt-anim {
+      0%, 8% { opacity: 1; }
+      30%, 100% { opacity: 0.15; }
+    }
+
+    #opening-envelope .opening-seal {
+      animation: open-seal-anim auto linear both;
+      animation-timeline: --open-env-tl;
+      animation-range: contain 0% contain 100%;
+    }
+
+    #opening-envelope .envelope-flap-front {
+      animation: open-flap-front-anim auto linear both;
+      animation-timeline: --open-env-tl;
+      animation-range: contain 0% contain 100%;
+    }
+
+    #opening-envelope .envelope-flap-back {
+      animation: open-flap-back-anim auto linear both;
+      animation-timeline: --open-env-tl;
+      animation-range: contain 0% contain 100%;
+    }
+
+    #opening-envelope .opening-letter {
+      animation: open-letter-rise-anim auto linear both;
+      animation-timeline: --open-env-tl;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .opening-track .envelope-prompt {
+      animation: fade-prompt-anim auto linear both;
+      animation-timeline: --open-env-tl;
+      animation-range: contain 0% contain 100%;
+    }
+
+    /* --- Closing Envelope Keyframes (0% -> 100% of sticky closing track) --- */
+    @keyframes close-letter-tuck-anim {
+      0%, 10% {
+        transform: translate3d(0, -52%, 0);
+      }
+      50%, 100% {
+        transform: translate3d(0, 8%, 0);
+      }
+    }
+
+    @keyframes close-flap-back-anim {
+      0%, 42% {
+        opacity: 1;
+        transform: perspective(1100px) rotateX(0deg);
+      }
+      66% {
+        opacity: 1;
+        transform: perspective(1100px) rotateX(-89.5deg);
+      }
+      66.1%, 100% {
+        opacity: 0;
+        transform: perspective(1100px) rotateX(-89.5deg);
+      }
+    }
+
+    @keyframes close-flap-front-anim {
+      0%, 66% {
+        opacity: 0;
+        transform: perspective(1100px) rotateX(89.5deg);
+      }
+      66.1% {
+        opacity: 1;
+        transform: perspective(1100px) rotateX(89.5deg);
+      }
+      88%, 100% {
+        opacity: 1;
+        transform: perspective(1100px) rotateX(0deg);
+      }
+    }
+
+    @keyframes close-seal-stamp-anim {
+      0%, 80% {
+        opacity: 0;
+        transform: translate3d(-50%, calc(-50% - 14px), 0) scale(1.16);
+      }
+      96%, 100% {
+        opacity: 1;
+        transform: translate3d(-50%, -50%, 0) scale(1);
+      }
+    }
+
+    #closing-envelope .closing-letter {
+      animation: close-letter-tuck-anim auto linear both;
+      animation-timeline: --close-env-tl;
+      animation-range: contain 0% contain 100%;
+    }
+
+    #closing-envelope .envelope-flap-back {
+      animation: close-flap-back-anim auto linear both;
+      animation-timeline: --close-env-tl;
+      animation-range: contain 0% contain 100%;
+    }
+
+    #closing-envelope .envelope-flap-front {
+      animation: close-flap-front-anim auto linear both;
+      animation-timeline: --close-env-tl;
+      animation-range: contain 0% contain 100%;
+    }
+
+    #closing-envelope .closing-seal {
+      animation: close-seal-stamp-anim auto linear both;
+      animation-timeline: --close-env-tl;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
+/* Reduced Motion Safety: Calm, readable static states without continuous spatial motion */
+@media (prefers-reduced-motion: reduce) {
+  .envelope-scroll-track {
+    min-height: 100svh;
+  }
+
+  #opening-envelope .envelope-rig {
+    --flap-front-opacity: 0;
+    --flap-back-deg: 0deg;
+    --flap-back-opacity: 1;
+    --card-shift-y: -48%;
+    --seal-opacity: 0;
+  }
+
+  #closing-envelope .envelope-rig {
+    --flap-front-deg: 0deg;
+    --flap-front-opacity: 1;
+    --flap-back-opacity: 0;
+    --card-shift-y: 8%;
+    --seal-opacity: 1;
+    --seal-scale: 1;
+    --seal-y: 0px;
+  }
+}
+
+/* ==========================================================================
+   ACT II — Page 2 Vintage Scrapbook Collage & Countdown
+   ========================================================================== */
+.scrapbook-section {
+  position: relative;
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.scrapbook-container {
+  max-width: 66rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+/* Row 1: Powder-Blue Keepsake Envelope + Gypsophila + Velvet Ring Box */
+.scrapbook-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 3.5vw, 2.5rem);
+}
+
+.gypsophila-sprig {
+  width: clamp(4.5rem, 9vw, 6.8rem);
+  height: auto;
+  transform: rotate(-10deg);
+}
+
+.keepsake-envelope-card {
+  position: relative;
+  width: min(82vw, 21.5rem);
+  padding-top: 4.5rem;
+  transform: rotate(-6deg);
+}
+
+.keepsake-env-flap {
+  position: absolute;
+  top: 0.7rem;
+  left: 0;
+  right: 0;
+  height: 6.8rem;
+  background: #A9C8DD;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  z-index: 1;
+}
+
+.keepsake-card-sheet {
+  position: relative;
+  z-index: 2;
+  width: 84%;
+  margin-inline: auto;
+  background: #FFFFFF;
+  border: 1px solid #EAE2D3;
+  box-shadow: 0 8px 22px rgba(34, 48, 64, 0.12);
+  padding: 1.35rem 1rem 3.8rem;
+  text-align: center;
+}
+
+.keepsake-line {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.3rem, 1.05rem + 1vw, 1.75rem);
+  line-height: 1.25;
+  color: var(--ink-dark);
+}
+
+.keepsake-prep {
+  font-size: clamp(1.1rem, 0.95rem + 0.7vw, 1.45rem);
+}
+
+.keepsake-couple {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.05rem);
+  line-height: 1.25;
+  color: var(--ink-dark);
+}
+
+.keepsake-env-pocket {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 10.5rem;
+  margin-top: -4.2rem;
+  filter: drop-shadow(0 12px 20px rgba(35, 52, 68, 0.14));
+}
+
+.keepsake-wax {
+  position: absolute;
+  left: 50%;
+  bottom: 3.6rem;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: 4.5rem;
+  height: auto;
+  filter: drop-shadow(0 5px 8px rgba(38, 14, 12, 0.28));
+}
+
+.ring-box-figure {
+  width: clamp(8.5rem, 18vw, 12.5rem);
+}
+
+.ring-box-img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(45, 38, 30, 0.12));
+}
+
+/* Row 2: Vinyl Record + Royal Swans Crest + Ornate Details Medallion */
+.scrapbook-middle-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.vinyl-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vinyl-disc {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  width: clamp(11.5rem, 22vw, 14.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  filter: drop-shadow(0 14px 24px rgba(18, 18, 22, 0.26));
+  transition: transform 0.3s ease;
+}
+
+.vinyl-disc:hover {
+  transform: scale(1.035);
+}
+
+.vinyl-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.vinyl-disc .vinyl-pause-glyph {
+  display: none;
+}
+
+.vinyl-disc.is-spinning .vinyl-play-glyph {
+  display: none;
+}
+
+.vinyl-disc.is-spinning .vinyl-pause-glyph {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vinyl-disc.is-spinning .vinyl-svg {
+    animation: spin-vinyl 16s linear infinite;
+  }
+}
+
+@keyframes spin-vinyl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.madonna-lily {
+  width: 6.2rem;
+  height: 6.2rem;
+  margin-top: -1.1rem;
+  filter: drop-shadow(0 6px 10px rgba(60, 50, 38, 0.12));
+}
+
+.swans-crest-stage {
+  max-width: 20rem;
+}
+
+.swans-crest-img {
+  width: 100%;
+  height: auto;
+}
+
+.medallion-stage {
+  display: flex;
+  justify-content: center;
+}
+
+.details-medallion {
+  position: relative;
+  width: clamp(13.5rem, 24vw, 16.75rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  color: inherit;
+  filter: drop-shadow(0 12px 22px rgba(66, 54, 40, 0.15));
+  transition: transform 0.25s ease;
+}
+
+.details-medallion:hover {
+  transform: translateY(-4px) rotate(1.5deg);
+}
+
+.medallion-frame-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.medallion-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.mini-parchment-env {
+  position: relative;
+  width: 7.8rem;
+  transform: rotate(8deg);
+}
+
+.medallion-title {
+  position: absolute;
+  inset-inline: 0.25rem;
+  bottom: 0.35rem;
+  font-family: var(--font-script);
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem);
+  line-height: 1.15;
+  color: var(--ink-dark);
+}
+
+.medallion-cta {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.15rem 0.85rem;
+  border-radius: 999px;
+  font-family: var(--font-script);
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.6rem);
+  line-height: 1.2;
+  color: var(--royal-blue);
+}
+
+/* Row 3: Tilted Sunset Polaroid + Floating Music Notes + "love" & Blush Balloons */
+.scrapbook-lower-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.polaroid-card {
+  margin: 0;
+  width: min(80vw, 18.5rem);
+  background: #EFE8D8;
+  padding: 0.85rem 0.85rem 2.35rem;
+  border: 1px solid rgba(156, 140, 118, 0.38);
+  box-shadow: 0 18px 34px rgba(38, 32, 24, 0.18);
+  transform: rotate(-11deg);
+  position: relative;
+}
+
+.polaroid-photo-wrap {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #D8D0C0;
+}
+
+.polaroid-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.polaroid-caption {
+  position: absolute;
+  left: 0.95rem;
+  bottom: 0.45rem;
+}
+
+.doodle-heart {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.notes-and-love {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.music-notes-svg {
+  width: min(78vw, 18.5rem);
+  height: auto;
+}
+
+.love-balloons-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.love-calligraphy {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 2rem + 2.4vw, 4.2rem);
+  line-height: 1.1;
+  color: var(--ink-dark);
+}
+
+.heart-balloons-svg {
+  width: clamp(6.2rem, 12vw, 8.2rem);
+  height: auto;
+}
+
+/* Crumpled Parchment Countdown Strip */
+.countdown-parchment-band {
+  background-color: var(--parchment-band);
+  background-image:
+    linear-gradient(180deg, rgba(255, 251, 242, 0.55) 0%, rgba(226, 212, 184, 0.48) 100%),
+    var(--paper-grain);
+  border-block: 1px solid rgba(182, 141, 59, 0.34);
+  padding: clamp(2rem, 4.5vw, 3.25rem) clamp(1rem, 4vw, 2.5rem);
+}
+
+.countdown-inner {
+  max-width: 58rem;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.wedding-date-pill {
+  margin: 0;
+  padding: 0.25rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(182, 141, 59, 0.42);
+  background: rgba(252, 250, 244, 0.72);
+  font-size: clamp(0.95rem, 0.85rem + 0.35vw, 1.15rem);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.countdown-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  /* Keep countdown digits left-to-right (DAYS : HOURS : MINUTES : SECONDS) cleanly */
+  direction: ltr;
+}
+
+.countdown-timer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(0.45rem, 1.6vw, 1rem);
+}
+
+.cd-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-inline-size: clamp(3.4rem, 10vw, 5.2rem);
+}
+
+.cd-number {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 1.4rem + 3vw, 3.85rem);
+  font-weight: 500;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-dark);
+}
+
+.cd-seconds {
+  color: var(--blush-deep);
+}
+
+.cd-sep {
+  font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3.2rem);
+  line-height: 1.05;
+  color: var(--ink-dark);
+}
+
+.cd-label {
+  margin-top: 0.25rem;
+  font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.92rem);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.intertwined-gold-rings {
+  width: clamp(6.2rem, 13vw, 8.8rem);
+  height: auto;
+  filter: drop-shadow(0 6px 10px rgba(96, 68, 16, 0.2));
+}
+
+.timeless-quote {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.45rem);
+  line-height: 1.3;
+  color: var(--royal-blue);
+  max-width: 42ch;
+  text-wrap: balance;
+}
+
+html[lang="ar"] .timeless-quote {
+  font-size: clamp(1.35rem, 1.05rem + 1.2vw, 2.05rem);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   ACT III — Page 3 Wedding Timeline & Clickable Google Maps Minimap
+   ========================================================================== */
+.details-section {
+  position: relative;
+  padding: clamp(4rem, 8vw, 6.5rem) clamp(1rem, 4vw, 2.5rem);
+}
+
+.details-container {
+  max-width: 54rem;
+  margin-inline: auto;
+  background: rgba(255, 254, 251, 0.78);
+  border: 1px solid rgba(182, 141, 59, 0.32);
+  box-shadow:
+    0 24px 60px rgba(42, 36, 28, 0.08),
+    inset 0 0 0 6px rgba(250, 248, 244, 0.9),
+    inset 0 0 0 7px rgba(182, 141, 59, 0.22);
+  border-radius: 6px;
+  padding: clamp(2.25rem, 5vw, 4.25rem) clamp(1.25rem, 5vw, 3.75rem);
+}
+
+.details-header {
+  text-align: center;
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.details-heading {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--royal-blue);
+  text-wrap: balance;
+}
+
+.details-subheading {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 2.75rem);
+  padding-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  border-bottom: 1px dashed rgba(182, 141, 59, 0.3);
+}
+
+.timeline-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+@media (max-width: 680px) {
+  .timeline-item {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+}
+
+.timeline-title {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.65rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink-dark);
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+html[lang="ar"] .timeline-title {
+  font-size: clamp(1.55rem, 1.2rem + 1.2vw, 2.25rem);
+  line-height: 1.45;
+}
+
+.inline-ring-icon {
+  width: 1.55rem;
+  height: 1.75rem;
+  display: inline-block;
+}
+
+.timeline-desc {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.2rem);
+  color: var(--ink-muted);
+  max-width: 38ch;
+}
+
+.venue-hall-name {
+  margin: 0.3rem 0 0;
+  font-size: clamp(1.12rem, 1rem + 0.4vw, 1.35rem);
+  font-weight: 700;
+  color: var(--slate-blue-deep);
+}
+
+.timeline-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plate-cutlery-svg {
+  width: clamp(9.5rem, 20vw, 12.5rem);
+  height: auto;
+}
+
+.couple-art-wrap {
+  position: relative;
+}
+
+.couple-img {
+  width: clamp(9rem, 19vw, 12rem);
+  height: auto;
+}
+
+.mini-diamond-rings {
+  width: 4.6rem;
+  height: auto;
+  margin-inline-start: -1rem;
+  align-self: center;
+}
+
+.cake-img {
+  width: clamp(8.5rem, 18vw, 11.25rem);
+  height: auto;
+}
+
+/* Small Clickable Vintage Minimap Card (Links directly to Google Maps) */
+.venue-minimap-card {
+  display: flex;
+  flex-direction: column;
+  width: min(86vw, 17.75rem);
+  background: var(--ivory-card);
+  border: 1.5px solid rgba(182, 141, 59, 0.55);
+  border-radius: 10px;
+  padding: 0.45rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 12px 28px rgba(34, 44, 58, 0.14);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.venue-minimap-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--royal-blue);
+  box-shadow: 0 16px 34px rgba(31, 53, 142, 0.18);
+}
+
+.minimap-viewport {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 560 / 340;
+  border: 1px solid rgba(69, 105, 133, 0.24);
+}
+
+.minimap-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.venue-minimap-card:hover .minimap-img {
+  transform: scale(1.06);
+}
+
+.minimap-pin-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -82%);
+  pointer-events: none;
+}
+
+.minimap-pin-svg {
+  position: relative;
+  z-index: 2;
+  width: 2.15rem;
+  height: auto;
+  filter: drop-shadow(0 4px 6px rgba(24, 16, 14, 0.35));
+}
+
+.minimap-pin-ripple {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 1.3rem;
+  height: 0.55rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(125, 32, 24, 0.38);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .minimap-pin-ripple {
+    animation: map-ripple 2.2s ease-out infinite;
+  }
+}
+
+@keyframes map-ripple {
+  0% {
+    transform: translateX(-50%) scale(0.75);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(-50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+.minimap-osm-credit {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  font-size: 0.625rem;
+  line-height: 1.1;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(252, 251, 247, 0.82);
+  color: var(--ink-muted);
+}
+
+.minimap-footer-bar {
+  padding: 0.5rem 0.35rem 0.2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.minimap-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.95rem;
+  border-radius: 999px;
+  background: #F8C4C9;
+  color: var(--ink-dark);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.venue-minimap-card:hover .minimap-cta-pill {
+  background: var(--royal-blue);
+  color: #FFFFFF;
+}
+
+/* Golden Filigree Footer Ornament */
+.details-ornament-footer {
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.back-to-envelope-link {
+  font-family: var(--font-script);
+  font-size: clamp(1.45rem, 1.15rem + 1vw, 2.05rem);
+  color: var(--antique-gold);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.back-to-envelope-link:hover {
+  color: var(--royal-blue);
+}
+
+.gold-filigree-divider {
+  width: min(82vw, 23rem);
+  height: auto;
+}
+
+/* Gentle Scroll Entry Reveal for Cards & Collage Items */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+  }
+
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Mobile Adaptation so Side Buttons never collide with text */
+@media (max-width: 540px) {
+  .side-controls {
+    top: auto;
+    bottom: 1rem;
+    right: 0.75rem;
+    transform: none;
+  }
+
+  .botanical-tulip {
+    width: 6.5rem;
+    right: 0.25rem;
+    opacity: 0.92;
+  }
+
+  .polaroid-card {
+    transform: rotate(-6deg);
+  }
+}
