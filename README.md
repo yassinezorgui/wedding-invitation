@@ -16,5 +16,6 @@ A static, vintage-romantic trilingual wedding invitation (**English**, **França
 
 ## Quick Customization
 
+- **Social Media Link Thumbnail (`og:image`)**: A `1200×630` Arabic preview image is included at `assets/images/og-preview.jpg`. For best results on WhatsApp and Messenger after enabling GitHub Pages, update the `og:image` and `twitter:image` URLs in `index.html` to your full live URL (e.g. `https://YOUR_USERNAME.github.io/YOUR_REPO/assets/images/og-preview.jpg`).
 - **Wedding Date**: Edit `WEDDING_DATE_ISO` at the top of `app.js`.
 - **Custom Song**: Replace `assets/audio/wedding-song.mp3` with any `.mp3` file of the same name.
