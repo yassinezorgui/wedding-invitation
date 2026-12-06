@@ -4,7 +4,8 @@ A static, vintage-romantic trilingual wedding invitation (**English**, **França
 
 - **Scroll-Driven Envelope Choreography**: The dusty-blue wax-sealed envelope unfolds and slides out the invitation card as you scroll from the top, and tucks the card back inside and re-seals with the crimson botanical wax seal as you scroll to the bottom.
 - **3 Languages (`EN` · `FR` · `AR`)**: Instant 1-tap toggle via the side medallion button (or share directly via `?lang=ar`, `?lang=fr`, or `?lang=en`), with full RTL support and crisp, easy-to-read *El Messiri* & *Tajawal* Arabic typography (**يوسف و رانية**).
-- **Continuous Background Marriage Song**: Warm looping instrumental wedding song (`assets/audio/wedding-song.mp3`) with a discreet side mute button, inline vinyl player bar, and immediate auto-shutdown whenever the user leaves, hides, or closes the page.
+- **Continuous Background Marriage Song**: Warm looping instrumental wedding song (`assets/audio/wedding-song.mp3`) controlled via the discreet hovering side mute button, with immediate auto-shutdown whenever the user leaves, hides, or closes the page.
+- **Shared Ceremony Photo Album**: Dedicated Google Drive upload card with guest instructions (`https://drive.google.com/drive/folders/1MW-zY2RX8cYiXQv6IYag6uqyyJB8GSAU?usp=share_link`).
 - **Clickable Venue Minimap**: Custom warm-toned street minimap of **Salle des Fêtes Militaire, Denden** that opens the exact Google Maps location link (`https://maps.app.goo.gl/kQB45m8VNh1JELJR9?g_st=ac`).
 
 ## Publishing to GitHub Pages

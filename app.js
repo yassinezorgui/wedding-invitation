@@ -10,7 +10,7 @@
   "use strict";
 
   const WEDDING_DATE_ISO = "2026-12-20T19:00:00+01:00";
-  const LANG_ORDER = ["en", "fr", "ar"];
+  const LANG_ORDER = ["ar", "fr", "en"];
 
   const TRANSLATIONS = {
     en: {
@@ -22,24 +22,25 @@
       langBtnLabel: "EN — Switch language to Français",
       muteMusic: "Mute wedding music",
       unmuteMusic: "Play wedding music",
-      heroEyebrow: "Together with their families",
+      heroEyebrow: "In the Name of God · The Zorgui Families",
+      fathersNames: "Moktar Zorgui & Lamjed Zorgui",
+      fathersInviteLine: "Cordially invite you to celebrate the wedding of their children",
       coupleNames: "Youssef & Rania",
-      areGettingMarried: "Are getting married",
       openEnvelopeAria: "Open invitation envelope",
-      scrollToOpen: "Scroll or tap the wax seal to open",
-      cardLine1: "You are warmly invited",
-      cardLine2: "to celebrate the wedding of",
+      scrollToOpen: "Scroll down or click the seal to open",
+      mobileSwipeToOpen: "Swipe up to open the invitation",
+      cardLine1: "Joining in marriage",
       shortDateChip: "20 · 12 · 2026",
       blessingVerse: "“Two souls with but a single thought, two hearts that beat as one.”",
-      formalInviteBody: "Joyfully request the honor of your presence to celebrate their marriage and share an evening of love, family, and timeless memories.",
+      formalInviteBody: "Mr. Moktar Zorgui and Mr. Lamjed Zorgui joyfully request the honor of your presence to celebrate the marriage of their children, Youssef & Rania, and share an evening of love, family, and timeless memories.",
       weddingDateLabel: "Sunday · December 20, 2026",
       polaroidAlt: "Golden-hour floral wedding arch overlooking misty green hills",
       timelessQuote: "Where special moments become timeless memories…",
       twoSoulsCaption: "Two hearts, one promise, forever intertwined.",
-      soundtrackLabel: "Wedding Prelude in D Major",
-      clickToPlay: "Tap to play music",
-      nowPlaying: "Playing · Tap to mute",
-      vinylAria: "Toggle wedding song playback",
+      driveEyebrow: "Shared Ceremony Album",
+      driveTitle: "Share Your Photos With Us",
+      driveGuideNote: "Captured a special moment during the celebration? Open our shared Google Drive folder below, tap “+ New → File upload”, and add your favorite photos and videos from the ceremony so we can cherish every memory together.",
+      driveBtnLabel: "Upload Ceremony Photos",
       countingDownLabel: "Counting down to our celebration",
       countdownAria: "Countdown to the wedding",
       days: "DAYS",
@@ -83,24 +84,25 @@
       langBtnLabel: "FR — Changer la langue en العربية",
       muteMusic: "Couper la musique de mariage",
       unmuteMusic: "Activer la musique de mariage",
-      heroEyebrow: "Accompagnés de leurs familles",
+      heroEyebrow: "Au Nom de Dieu · Les Familles Zorgui",
+      fathersNames: "Moktar Zorgui & Lamjed Zorgui",
+      fathersInviteLine: "Ont l’honneur et le plaisir de vous convier au mariage de leurs enfants",
       coupleNames: "Youssef & Rania",
-      areGettingMarried: "Vont se marier",
       openEnvelopeAria: "Ouvrir l’enveloppe d’invitation",
-      scrollToOpen: "Faites défiler ou touchez le sceau pour ouvrir",
-      cardLine1: "Vous êtes cordialement invités",
-      cardLine2: "à célébrer le mariage de",
+      scrollToOpen: "Faites défiler ou cliquez sur le sceau pour ouvrir",
+      mobileSwipeToOpen: "Glissez vers le haut pour ouvrir l’invitation",
+      cardLine1: "L’union de",
       shortDateChip: "20 · 12 · 2026",
       blessingVerse: "« Deux âmes unies par une même promesse, deux cœurs qui battent à l’unisson. »",
-      formalInviteBody: "Ont l’immense joie de vous convier à leur soirée de mariage afin de partager ensemble des instants précieux d’amour et de bonheur.",
+      formalInviteBody: "Monsieur Moktar Zorgui et Monsieur Lamjed Zorgui ont l’immense joie de vous convier à la soirée de mariage de leurs enfants, Youssef & Rania, afin de partager ensemble des instants précieux d’amour et de bonheur.",
       weddingDateLabel: "Dimanche · 20 Décembre 2026",
       polaroidAlt: "Arche florale de mariage au coucher du soleil",
       timelessQuote: "Là où les instants précieux deviennent des souvenirs éternels…",
       twoSoulsCaption: "Deux cœurs, une promesse, unis pour toujours.",
-      soundtrackLabel: "Prélude de Mariage en Ré Majeur",
-      clickToPlay: "Appuyer pour écouter",
-      nowPlaying: "En lecture · Couper le son",
-      vinylAria: "Activer ou couper la musique de mariage",
+      driveEyebrow: "Album Photo Partagé",
+      driveTitle: "Partagez Vos Photos Avec Nous",
+      driveGuideNote: "Vous avez immortalisé un bel instant de la soirée ? Ouvrez notre dossier Google Drive ci-dessous, appuyez sur « + Nouveau → Importer des fichiers » et ajoutez vos photos et vidéos de la cérémonie pour que nous gardions chaque souvenir.",
+      driveBtnLabel: "Ajouter vos photos sur Drive",
       countingDownLabel: "Compte à rebours avant le grand jour",
       countdownAria: "Compte à rebours avant le mariage",
       days: "JOURS",
@@ -144,24 +146,25 @@
       langBtnLabel: "ع — تغيير اللغة إلى English",
       muteMusic: "كتم موسيقى الزفاف",
       unmuteMusic: "تشغيل موسيقى الزفاف",
-      heroEyebrow: "بكل الفرح والسرور وبمباركة العائلتين",
+      heroEyebrow: "بسم الله الرحمن الرحيم · أفراح عائلة زرقي",
+      fathersNames: "مختار زرقي و لامجد زرقي",
+      fathersInviteLine: "يتشرّفان بدعوتكم لحضور حفل زفاف ولديهما",
       coupleNames: "يوسف و رانية",
-      areGettingMarried: "يحتفلان بزفافهما",
       openEnvelopeAria: "فتح ظرف الدعوة",
       scrollToOpen: "مرّر للأسفل أو اضغط على الختم لفتح الدعوة",
-      cardLine1: "يسرّنا دعوتكم",
-      cardLine2: "لحضور حفل زفاف",
+      mobileSwipeToOpen: "اسحب الشاشة للأعلى لفتح الدعوة",
+      cardLine1: "فرحة زفاف العروسين",
       shortDateChip: "20 · 12 · 2026",
       blessingVerse: "﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾",
-      formalInviteBody: "نتشرّف بدعوتكم لمشاركتنا فرحة العمر وحضور حفل زفافنا في أمسية تجمعنا على المحبّة والمودّة وأجمل الذكريات.",
+      formalInviteBody: "يتشرّف السيّد مختار زرقي والسيّد لامجد زرقي بدعوتكم لمشاركتهم فرحة زفاف ولديهما يوسف و رانية في أمسية تجمع الأحبّة على المودّة والبهجة.",
       weddingDateLabel: "الأحد · 20 ديسمبر 2026",
       polaroidAlt: "قوس زهور الزفاف عند الغروب فوق التلال الخضراء",
       timelessQuote: "حيث تتحوّل اللحظات الجميلة إلى ذكريات خالدة...",
       twoSoulsCaption: "قلبان يجمعهما عهد واحد ومودّة دائمة.",
-      soundtrackLabel: "معزوفة الزفاف الهادئة",
-      clickToPlay: "اضغط لتشغيل الموسيقى",
-      nowPlaying: "قيد التشغيل · اضغط للكتم",
-      vinylAria: "تشغيل أو كتم موسيقى الزفاف",
+      driveEyebrow: "ألبوم صور الحفل المشترك",
+      driveTitle: "شاركونا أجمل صوركم من السهرة",
+      driveGuideNote: "التقطتم لحظات جميلة خلال الحفل؟ افتحوا مجلّد Google Drive المشترك عبر الزر أدناه، ثم اضغطوا على «+ جديد ← تحميل ملف» لرفع صوركم ومقاطع الفيديو وتوثيق هذه الذكرى الغالية معنا.",
+      driveBtnLabel: "ارفعوا صور الحفل هنا",
       countingDownLabel: "العدّ التنازلي لليلة العمر",
       countdownAria: "العد التنازلي لموعد الزفاف",
       days: "أيام",
@@ -204,8 +207,6 @@
   const langCodeEl = document.getElementById("lang-code");
   const langDots = document.querySelectorAll("[data-lang-dot]");
   const musicToggleBtn = document.getElementById("music-toggle");
-  const vinylBtn = document.getElementById("vinyl-play-btn");
-  const vinylStatusEl = document.querySelector('[data-i18n="clickToPlay"]');
   const openEnvelopeBtn = document.getElementById("open-envelope-btn");
   const backToTopBtn = document.getElementById("back-to-top-btn");
   const announcerEl = document.getElementById("sr-announcer");
@@ -224,20 +225,11 @@
     const queryLang = (params.get("lang") || "").toLowerCase();
     if (LANG_ORDER.includes(queryLang)) return queryLang;
 
-    try {
-      const saved = localStorage.getItem("wedding_lang");
-      if (saved && LANG_ORDER.includes(saved)) return saved;
-    } catch (_) {
-      // Ignore storage access errors
-    }
-
-    const browserLang = (navigator.language || "en").slice(0, 2).toLowerCase();
-    if (LANG_ORDER.includes(browserLang)) return browserLang;
-    return "en";
+    return "ar";
   }
 
   function applyLanguage(lang, announce = false) {
-    const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+    const dict = TRANSLATIONS[lang] || TRANSLATIONS.ar;
     currentLang = lang;
 
     htmlEl.setAttribute("lang", lang);
@@ -246,9 +238,7 @@
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
-      if (key === "clickToPlay") {
-        el.textContent = (isAudioPlaying && !isUserMuted) ? dict.nowPlaying : dict.clickToPlay;
-      } else if (dict[key]) {
+      if (dict[key]) {
         el.textContent = dict[key];
       }
     });
@@ -314,14 +304,6 @@
       musicToggleBtn.classList.toggle("is-muted", !active);
       musicToggleBtn.classList.toggle("is-playing", active);
       musicToggleBtn.setAttribute("aria-label", active ? dict.muteMusic : dict.unmuteMusic);
-    }
-
-    if (vinylBtn) {
-      vinylBtn.classList.toggle("is-spinning", active);
-    }
-
-    if (vinylStatusEl) {
-      vinylStatusEl.textContent = active ? dict.nowPlaying : dict.clickToPlay;
     }
   }
 
@@ -405,7 +387,6 @@
   });
 
   if (musicToggleBtn) musicToggleBtn.addEventListener("click", toggleMusicMute);
-  if (vinylBtn) vinylBtn.addEventListener("click", toggleMusicMute);
 
   // STRICT SHUTDOWN whenever user quits, closes tab, switches tabs/apps, locks phone, or blurs window
   document.addEventListener("visibilitychange", () => {
